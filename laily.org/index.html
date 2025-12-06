@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<!-- Mirrored from laily.org/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 06 Dec 2025 13:02:46 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة ليلي - Laily.org</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F8F4EC;
+            --pink: #FF8FB7;
+            --magenta: #E83C91;
+            --dark: #43334C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+    /* Animated Background Elements */
+    .bg-decoration {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .floating-shape {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 20s infinite ease-in-out;
+    }
+
+    .shape-1 {
+        width: 300px;
+        height: 300px;
+        background: var(--pink);
+        border-radius: 50%;
+        top: 10%;
+        left: -100px;
+        animation-delay: 0s;
+    }
+
+    .shape-2 {
+        width: 200px;
+        height: 200px;
+        background: var(--magenta);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        top: 60%;
+        right: -50px;
+        animation-delay: 3s;
+    }
+
+    .shape-3 {
+        width: 250px;
+        height: 250px;
+        background: var(--pink);
+        border-radius: 50%;
+        bottom: 20%;
+        left: 50%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        25% { transform: translate(50px, -50px) rotate(90deg); }
+        50% { transform: translate(0, -100px) rotate(180deg); }
+        75% { transform: translate(-50px, -50px) rotate(270deg); }
+    }
+
+    /* Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: rgba(248, 244, 236, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid var(--pink);
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 20px rgba(67, 51, 76, 0.1);
+    }
+
+    .logo {
+        font-size: 32px;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo i {
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        align-items: center;
+    }
+
+    .nav-links a {
+        color: var(--dark);
+        text-decoration: none;
+        padding: 8px 20px;
+        border-radius: 25px;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+
+    .nav-links a:hover {
+        background: linear-gradient(135deg, var(--pink), var(--magenta));
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .nav-links .btn-primary {
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        color: white;
+        padding: 10px 25px;
+    }
+
+    .nav-links .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(232, 60, 145, 0.4);
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 10px;
+        z-index: 1001;
+    }
+
+    .mobile-menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        border-radius: 2px;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 120px 5% 80px;
+        position: relative;
+    }
+
+    .hero-content {
+        max-width: 900px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero h1 {
+        font-size: 72px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .hero .subtitle {
+        font-size: 28px;
+        color: var(--dark);
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .hero p {
+        font-size: 20px;
+        color: var(--dark);
+        margin-bottom: 40px;
+        opacity: 0.8;
+        line-height: 1.6;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .cta-button {
+        padding: 18px 45px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 5px 25px rgba(232, 60, 145, 0.3);
+    }
+
+    .cta-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 40px rgba(232, 60, 145, 0.5);
+    }
+
+    .cta-button.secondary {
+        background: white;
+        color: var(--magenta);
+        border: 2px solid var(--magenta);
+    }
+
+    .cta-button.secondary:hover {
+        background: var(--magenta);
+        color: white;
+    }
+
+    /* Stats Section */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding: 80px 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .stat-card {
+        text-align: center;
+        padding: 40px 30px;
+        background: white;
+        border: 2px solid var(--pink);
+        border-radius: 20px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 143, 183, 0.3), transparent);
+        transition: 0.5s;
+    }
+
+    .stat-card:hover::before {
+        left: 100%;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 40px rgba(232, 60, 145, 0.2);
+        border-color: var(--magenta);
+    }
+
+    .stat-icon {
+        font-size: 40px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 15px;
+    }
+
+    .stat-number {
+        font-size: 48px;
+        font-weight: bold;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        color: var(--dark);
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    /* Features Section */
+    .features {
+        padding: 100px 5%;
+        background: white;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 1200px;
+        margin: 60px auto 0;
+    }
+
+    .feature-card {
+        text-align: center;
+        padding: 40px 30px;
+        border-radius: 20px;
+        background: var(--cream);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--pink);
+        box-shadow: 0 15px 40px rgba(232, 60, 145, 0.15);
+    }
+
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 25px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: white;
+    }
+
+    .feature-title {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    .feature-desc {
+        color: var(--dark);
+        opacity: 0.8;
+        line-height: 1.6;
+    }
+
+    /* Themes Section */
+    .section {
+        padding: 100px 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        font-size: 48px;
+        text-align: center;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        font-size: 20px;
+        color: var(--dark);
+        opacity: 0.8;
+        margin-bottom: 60px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .themes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+    }
+
+    .theme-card {
+        background: white;
+        border: 2px solid var(--pink);
+        border-radius: 25px;
+        overflow: hidden;
+        transition: all 0.3s;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .theme-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(232, 60, 145, 0.2);
+        border-color: var(--magenta);
+    }
+
+    .theme-image {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, rgba(255, 143, 183, 0.2), rgba(232, 60, 145, 0.2));
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .theme-image::after {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .theme-content {
+        padding: 30px;
+    }
+
+    .theme-tag {
+        display: inline-block;
+        padding: 6px 16px;
+        background: linear-gradient(135deg, var(--pink), var(--magenta));
+        border-radius: 20px;
+        font-size: 13px;
+        color: white;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .theme-title {
+        font-size: 24px;
+        margin-bottom: 12px;
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    .theme-desc {
+        color: var(--dark);
+        opacity: 0.8;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .theme-footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(67, 51, 76, 0.1);
+    }
+
+    .theme-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 25px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        transition: all 0.3s;
+        font-weight: 600;
+    }
+
+    .theme-link:hover {
+        box-shadow: 0 5px 25px rgba(232, 60, 145, 0.4);
+        transform: scale(1.05);
+    }
+
+    /* How it Works Section */
+    .how-it-works {
+        background: white;
+        padding: 100px 5%;
+    }
+
+    .steps-container {
+        max-width: 1000px;
+        margin: 60px auto 0;
+        position: relative;
+    }
+
+    .step {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 60px;
+        align-items: center;
+    }
+
+    .step:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .step-number {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        font-weight: bold;
+        color: white;
+        flex-shrink: 0;
+    }
+
+    .step-content {
+        flex: 1;
+        background: var(--cream);
+        padding: 30px;
+        border-radius: 20px;
+        border: 2px solid var(--pink);
+    }
+
+    .step-title {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    .step-desc {
+        color: var(--dark);
+        opacity: 0.8;
+        line-height: 1.6;
+    }
+
+    /* FAQ Section */
+    .faq {
+        padding: 100px 5%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .faq-item {
+        background: white;
+        border: 2px solid var(--pink);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+
+    .faq-item:hover {
+        border-color: var(--magenta);
+    }
+
+    .faq-question {
+        padding: 25px 30px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--dark);
+        user-select: none;
+    }
+
+    .faq-question i {
+        color: var(--magenta);
+        transition: transform 0.3s;
+        font-size: 20px;
+    }
+
+    .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        color: var(--dark);
+        opacity: 0.8;
+        line-height: 1.8;
+    }
+
+    .faq-answer-content {
+        padding: 0 30px 25px 30px;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 500px;
+    }
+
+    /* Community Section */
+    .community {
+        background: white;
+        padding: 100px 5%;
+    }
+
+    .community-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 1200px;
+        margin: 60px auto 0;
+    }
+
+    .community-card {
+        background: var(--cream);
+        border: 2px solid var(--pink);
+        border-radius: 20px;
+        padding: 0;
+        transition: all 0.3s;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .community-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(232, 60, 145, 0.2);
+        border-color: var(--magenta);
+    }
+
+    .community-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .community-content {
+        padding: 30px;
+    }
+
+    .community-title {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    .community-desc {
+        color: var(--dark);
+        opacity: 0.8;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .community-stats {
+        display: flex;
+        justify-content: space-around;
+        padding-top: 20px;
+        border-top: 1px solid rgba(67, 51, 76, 0.1);
+    }
+
+    .community-stat {
+        text-align: center;
+    }
+
+    .community-stat-number {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--magenta);
+    }
+
+    .community-stat-label {
+        font-size: 14px;
+        color: var(--dark);
+        opacity: 0.7;
+        margin-top: 5px;
+    }
+
+    /* Contact Section */
+    .contact {
+        text-align: center;
+        padding: 100px 5%;
+        background: linear-gradient(135deg, var(--magenta), var(--pink));
+        color: white;
+    }
+
+    .contact .section-title {
+        color: white;
+        -webkit-text-fill-color: white;
+        background: none;
+    }
+
+    .contact p {
+        color: white;
+        opacity: 0.9;
+        margin-bottom: 40px;
+        font-size: 18px;
+    }
+
+    .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 35px;
+        background: white;
+        border-radius: 50px;
+        color: var(--magenta);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .contact-item i {
+        font-size: 22px;
+    }
+
+    .contact-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 40px 5%;
+        background: var(--dark);
+        color: white;
+    }
+
+    footer p {
+        opacity: 0.8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 42px; }
+        .hero .subtitle { font-size: 22px; }
+        .hero p { font-size: 16px; }
+        .section-title { font-size: 36px; }
+        .themes-grid { grid-template-columns: 1fr; }
+        .step { flex-direction: column !important; }
+        .cta-buttons { flex-direction: column; }
+        .cta-buttons .cta-button { width: 100%; }
+        
+        /* Mobile Navigation */
+        .mobile-menu-toggle {
+            display: flex;
+        }
+        
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background: var(--cream);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 20px rgba(67, 51, 76, 0.1);
+            padding: 20px;
+        }
+        
+        .nav-links.active {
+            right: 0;
+        }
+        
+        .nav-links a {
+            font-size: 18px;
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    /* Scroll animations */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+</style>
+
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-moon"></i>
+            منصة ليلي
+        </div>
+        <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" onclick="closeMobileMenu()">الرئيسية</a></li>
+            <li><a href="#features" onclick="closeMobileMenu()">المميزات</a></li>
+            <li><a href="#themes" onclick="closeMobileMenu()">الثيمات</a></li>
+            <li><a href="#how-it-works" onclick="closeMobileMenu()">كيف يعمل</a></li>
+            <li><a href="#faq" onclick="closeMobileMenu()">الأسئلة الشائعة</a></li>
+            <li><a href="https://wa.me/9647881552046" target="_blank" class="btn-primary">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>منصة ليلي</h1>
+            <p class="subtitle">سوق إلكتروني للثيمات الإبداعية</p>
+            <p>أنشئ متجرك الخاص، صمم ثيمات مميزة، وابدأ في تحقيق الأرباح اليوم!</p>
+            <div class="cta-buttons">
+                <button class="cta-button" onclick="window.open('https://wa.me/9647881552046', '_blank')">
+                    تواصل معنا لفتح متجرك <i class="fab fa-whatsapp"></i>
+                </button>
+                <button class="cta-button secondary" onclick="document.getElementById('themes').scrollIntoView({behavior: 'smooth'})">
+                    استكشف الثيمات <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats fade-in">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-store"></i></div>
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">متجر نشط</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-palette"></i></div>
+            <div class="stat-number" data-target="27">0</div>
+            <div class="stat-label">ثيم متاح</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-number" data-target="285">0</div>
+            <div class="stat-label">عميل راضي</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-number" data-target="50">0</div>
+            <div class="stat-label">نسبة الربح %</div>
+        </div>
+    </div>
+
+    <section class="features fade-in" id="features">
+        <h2 class="section-title">لماذا منصة ليلي؟</h2>
+        <p class="section-subtitle">نوفر لك كل ما تحتاجه لبدء تجارتك الإلكترونية في عالم الثيمات الرقمية</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3 class="feature-title">لوحة تحكم متقدمة</h3>
+                <p class="feature-desc">إدارة كاملة لمتجرك، الثيمات، الطلبات والأرباح من مكان واحد</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="feature-title">أدوات تصميم سهلة</h3>
+                <p class="feature-desc">أنشئ ثيمات احترافية بسهولة مع أدوات التخصيص المتقدمة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title">تتبع الأرباح</h3>
+                <p class="feature-desc">راقب مبيعاتك وأرباحك بشكل مباشر مع تقارير مفصلة</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">حماية ودفع آمن</h3>
+                <p class="feature-desc">نظام دفع موثوق وآمن مع حماية كاملة للبائعين والمشترين</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">دعم فني 24/7</h3>
+                <p class="feature-desc">فريق دعم متخصص جاهز لمساعدتك في أي وقت</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="feature-title">سهولة البدء</h3>
+                <p class="feature-desc">افتح متجرك وابدأ البيع في دقائق معدودة</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section fade-in" id="themes">
+        <h2 class="section-title">الثيمات الأكثر مبيعاً</h2>
+        <p class="section-subtitle">اكتشف مجموعة واسعة من الثيمات الإبداعية التي صممها شركاؤنا الموهوبون</p>
+        <div class="themes-grid">
+            <div class="theme-card">
+                <div class="theme-image" style="background-image: url('static/happy%20birthday%20theme.PNG');"></div>
+                <div class="theme-content">
+                    <span class="theme-tag">ثيم احتفالي</span>
+                    <h3 class="theme-title">تهنئة عيد ميلاد</h3>
+                    <p class="theme-desc">تصميم تفاعلي مميز للاحتفال بأعياد الميلاد مع تأثيرات حركية رائعة</p>
+                    <div class="theme-footer">
+                        <a href="-47.html" target="_blank" class="theme-link">
+                            معاينة <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <div class="theme-image" style="background-image: url('static/Do%20you%20love%20me%20theme%5d.PNG');"></div>
+                <div class="theme-content">
+                    <span class="theme-tag">ثيم رومانسي</span>
+                    <h3 class="theme-title">حب وغرام</h3>
+                    <p class="theme-desc">تصميم تفاعلي للتعبير عن المشاعر بطريقة إبداعية وجذابة</p>
+                    <div class="theme-footer">
+                        <a href="-48.html" target="_blank" class="theme-link">
+                            معاينة <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <div class="theme-image" style="background-image: url('static/jumping%20heart%20theme.PNG');"></div>
+                <div class="theme-content">
+                    <span class="theme-tag">ثيم متحرك</span>
+                    <h3 class="theme-title">قلوب متحركة</h3>
+                    <p class="theme-desc">تأثيرات حركية ساحرة مع قلوب متحركة وتفاعلية</p>
+                    <div class="theme-footer">
+                        <a href="-52.html" target="_blank" class="theme-link">
+                            معاينة <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <div class="theme-image" style="background-image: url('static/newyear%20theme.PNG');"></div>
+                <div class="theme-content">
+                    <span class="theme-tag">ثيم ثلاثي الأبعاد</span>
+                    <h3 class="theme-title">عيد رأس السنة</h3>
+                    <p class="theme-desc">تجربة ثلاثية الأبعاد للاحتفال بالعام الجديد مع تأثيرات مذهلة</p>
+                    <div class="theme-footer">
+                        <a href="-50.html" target="_blank" class="theme-link">
+                            معاينة <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <div class="theme-image" style="background-image: url('static/iamsorry%20theme.PNG');"></div>
+                <div class="theme-content">
+                    <span class="theme-tag">ثيم عاطفي</span>
+                    <h3 class="theme-title">اعتذار</h3>
+                    <p class="theme-desc">تصميم أنيق وراقي للتعبير عن الاعتذار بطريقة مؤثرة</p>
+                    <div class="theme-footer">
+                        <a href="-51.html" target="_blank" class="theme-link">
+                            معاينة <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <div class="theme-image" style="background-image: url('static/particles%20heart%20theme.PNG');"></div>
+                <div class="theme-content">
+                    <span class="theme-tag">ثيم جزيئات</span>
+                    <h3 class="theme-title">قلب الجزيئات</h3>
+                    <p class="theme-desc">قلب من الجزيئات المتحركة مع فيزياء تفاعلية متقدمة</p>
+                    <div class="theme-footer">
+                        <a href="-49.html" target="_blank" class="theme-link">
+                            معاينة <i class="fas fa-eye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works fade-in" id="how-it-works">
+        <h2 class="section-title">كيف تبدأ البيع على ليلي؟</h2>
+        <p class="section-subtitle">في 4 خطوات بسيطة، يمكنك بدء تجارتك الإلكترونية وتحقيق الأرباح</p>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">تواصل معنا عبر واتساب</h3>
+                    <p class="step-desc">للبدء، تواصل معنا على واتساب لإنشاء حسابك وفتح متجرك الخاص</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">صمم ثيماتك</h3>
+                    <p class="step-desc">استخدم أدواتنا السهلة لإنشاء ثيمات إبداعية ومميزة</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">حدد السعر</h3>
+                    <p class="step-desc">أنت تحدد سعر ثيماتك، ونحن نأخذ 50% عمولة فقط</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">ابدأ الربح</h3>
+                    <p class="step-desc">استلم أرباحك في نهاية كل شهر بشكل تلقائي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq fade-in" id="faq">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <p class="section-subtitle">إجابات على الأسئلة الأكثر شيوعاً حول منصة ليلي</p>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>ما هي منصة ليلي؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    منصة ليلي هي سوق إلكتروني يتيح للمصممين والمبدعين إنشاء وبيع ثيمات رقمية مخصصة لمختلف المناسبات. نوفر لك جميع الأدوات اللازمة لبدء تجارتك الإلكترونية بسهولة.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كم نسبة العمولة التي تأخذها المنصة؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    نأخذ 50% من قيمة كل عملية بيع كعمولة للمنصة. أنت تستلم 50% من سعر البيع، ويتم تحويل أرباحك في نهاية كل شهر.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كيف يمكنني البدء في البيع؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    للبدء في البيع، تواصل معنا عبر واتساب على الرقم +9647881552046 لإنشاء حسابك وفتح متجرك. بعد ذلك يمكنك تصميم ثيماتك، تحديد الأسعار، ونشرها على المنصة.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>كيف أستلم أرباحي؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    يمكنك استلام الدفع من العملاء بالطريقة التي تريدها (تحويل بنكي، محفظة إلكترونية، إلخ). في نهاية كل شهر، ستقوم المنصة بطلب نسبة 50% من إجمالي مبيعاتك.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل توجد رسوم اشتراك شهرية؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    لا، الاشتراك في منصة ليلي مجاني تماماً. نحن نربح فقط عندما تربح أنت من خلال نسبة العمولة 50%.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>هل يمكنني تخصيص الثيمات حسب طلب العميل؟</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    نعم! توفر لوحة التحكم أدوات متقدمة تتيح لك تخصيص الثيمات بالكامل حسب احتياجات عملائك.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community fade-in" id="community">
+        <h2 class="section-title">شركاؤنا الناجحون</h2>
+        <p class="section-subtitle">انضم إلى مجتمع من المبدعين الذين يحققون أرباحاً مميزة على منصة ليلي</p>
+        <div class="community-grid">
+            <div class="community-card">
+                <img src="static/Feelink_Store.png" alt="Feelink Store" class="community-img">
+                <div class="community-content">
+                    <h3 class="community-title">Feelink Store</h3>
+                    <p class="community-desc">أول شريك لنا وأكثرهم إبداعاً في تصميم الثيمات الرومانسية</p>
+                    <div class="community-stats">
+                        <div class="community-stat">
+                            <div class="community-stat-number">200+</div>
+                            <div class="community-stat-label">عميل</div>
+                        </div>
+                        <div class="community-stat">
+                            <div class="community-stat-number">5.0</div>
+                            <div class="community-stat-label">تقييم</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact fade-in" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p>هل تريد فتح متجرك وبدء البيع؟ تواصل معنا الآن عبر واتساب لإنشاء حسابك!</p>
+        <div class="contact-links">
+            <a href="https://wa.me/9647881552046" target="_blank" class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>واتساب</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لـ منصة ليلي - Laily.org © 2025</p>
+        <p>احد المشاريع التابعة لـ ZKKM Studio</p>
+    </footer>
+
+    <script>
+        // Animated counter
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('stat-number')) {
+                        animateCounter(entry.target);
+                    } else {
+                        entry.target.classList.add('visible');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe counters
+        document.querySelectorAll('.stat-number').forEach(counter => {
+            observer.observe(counter);
+        });
+
+        // Observe fade-in elements
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            navLinks.classList.remove('active');
+            menuToggle.classList.remove('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(248, 244, 236, 1)';
+                nav.style.boxShadow = '0 2px 20px rgba(67, 51, 76, 0.15)';
+            } else {
+                nav.style.background = 'rgba(248, 244, 236, 0.95)';
+                nav.style.boxShadow = '0 2px 20px rgba(67, 51, 76, 0.1)';
+            }
+        });
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"37da6166568142f7aec8b888bdeb3721","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+
+<!-- Mirrored from laily.org/ by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 06 Dec 2025 13:02:59 GMT -->
+</html>
